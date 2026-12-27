@@ -2,7 +2,7 @@
   <img src="docs/assets/banner.webp" alt="ask ai. a giant owl with round glasses leans down from a mossy arch and whispers directions to a small traveller with a lantern." width="100%">
 </p>
 
-<h3 align="center">ask a question inside WoW: Forever, get an answer that knows where you're standing</h3>
+<h3 align="center">ask a question inside WoW: Forever, get an answer based on your location</h3>
 
 <p align="center">
   <a href="#-start">start</a> ·
