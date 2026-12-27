@@ -40,10 +40,11 @@ async def main():
             else:
                 frames.append([Image.open(io.BytesIO(shot)).convert('RGBA'), 1])
             last = shot
-        Image.open(io.BytesIO(await frame(13))).save(docs / 'assets/demo-still.webp', quality=90, method=6)
+        Image.open(io.BytesIO(await frame(13))).save(docs / 'assets/demo-still.webp', quality=80, method=6)
         frames[0][0].save(
             docs / 'assets/demo.webp', save_all=True, append_images=[image for image, _ in frames[1:]],
             duration=[round(count * 1000 / fps) for _, count in frames], loop=0, quality=66, method=5, allow_mixed=True,
+            minimize_size=True,  # no full pictures in between, most of the scene never changes
         )
         print(len(frames), 'frames')
         await browser.close()
