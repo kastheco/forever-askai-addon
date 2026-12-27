@@ -1,0 +1,14 @@
+# laid over the player's own omp settings for ask ai's runs only.
+modelRoles:
+  web: web/exa:auto
+providers:
+  webSearchTimeoutSeconds: 5
+retry:
+  # someone is waiting: on "at capacity", switch models now instead of sleeping it off.
+  rateLimitWalksChain: true
+  maxDelayMs: 10000
+  fallbackChains:
+    # exa only. the other engines are slow, and get tried when exa finds nothing.
+    web: []
+    openai-codex/gpt-6.1-terra:
+      - openai-codex/gpt-6-luna:medium

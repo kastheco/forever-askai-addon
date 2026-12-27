@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8">
+<!-- the source of docs/assets/demo.webp. scripts/film-demo.py screenshots renderAt(seconds) frame by frame. it needs the geist font installed. the answer is a real one, to a leatherworker at 93. -->
+<style>
+*{box-sizing:border-box;margin:0}html{background:transparent}body{width:1000px;background:transparent;font:14.5px/1.4 Geist,Inter,system-ui,sans-serif;color:#fff}
+#window{position:relative;width:1000px;height:690px;border-radius:22px;overflow:hidden;background:#0b1440 url(assets/scene.webp) 50% 62%/cover}
+#window::before{content:"";position:absolute;inset:0;background:#070b2a66}
+#box{position:absolute;left:210px;top:62px;width:580px;background:#0a0c1eee;border:1.5px solid #8b8370;border-radius:7px;box-shadow:0 14px 50px #000a;overflow:hidden}
+#in{height:44px;padding:0 17px;display:flex;align-items:center;font-size:17px;white-space:nowrap}#in .hint{color:#7d7f8e}#in b{display:inline-block;width:1.5px;height:20px;background:#fff;margin-left:1px}
+#wait{padding:8px 17px 15px}#wait div{display:flex;justify-content:space-between;color:#eee}#wait em{font-style:normal;color:#8b8d9b}#line{height:2px;background:#ffffff1a;margin-top:11px;position:relative}#line i{position:absolute;top:0;width:112px;height:2px;background:#7fd5ff}
+#answer{padding:2px 17px 11px;overflow:hidden}
+.q{color:#8b8d9b;font-size:12.5px}.sum{font-size:16px;line-height:1.35;margin-top:6px}h5{color:#ffd100;font-size:12.5px;font-weight:500;margin:11px 0 3px}
+.row{position:relative;padding:3px 0 3px 9px;min-height:29px}.row s{text-decoration:none;color:#7fd5ff}.row i{font-style:normal;color:#b0b0b0}
+.step{padding:2px 0 2px 25px;position:relative}.step b{position:absolute;left:8px;color:#ffd100;font-weight:500}
+#head{margin-top:20px}#list{margin-top:13px}
+.item{display:flex;align-items:center;gap:8px;padding:2.5px 0 2.5px 9px}.item svg{width:20px;height:20px;border-radius:3px;flex:none}.item i{font-style:normal;color:#909090;margin-left:3px}
+.dim{color:#8b8d9b;font-size:12.5px;padding:5px 0 0 9px}
+u{text-decoration:none;display:inline-grid;place-items:center;height:25px;border-radius:4px;background:linear-gradient(#8e1b12,#5c0d08);border:1px solid #c79a3a;color:#ffd100;font-size:12.5px;padding:0 13px;white-space:nowrap}
+.go{position:absolute;right:0;top:3px;display:flex;gap:4px}.go u:last-child{width:112px;padding:0}.go .plus{width:26px;padding:0}
+#list{position:absolute;right:17px;width:112px;padding:0}
+#foot{display:flex;justify-content:space-between;align-items:center;color:#8b8d9b;font-size:12.5px;margin-top:9px}#foot span:last-child{display:flex;gap:9px;align-items:center}#foot u{padding:0 9px}#foot .off{filter:grayscale(1);opacity:.5}
+#arrow{position:absolute;left:0;top:9px;width:1000px;text-align:center;font-size:13px;text-shadow:0 1px 3px #000}#arrow svg{height:30px;display:block;margin:0 auto 1px}#arrow b{color:#ffd100;font-weight:550}
+#hand{position:absolute;left:0;top:0;z-index:9;filter:drop-shadow(0 2px 5px #0008)}
+</style>
+<div id="window">
+ <div id="arrow"><svg viewBox="0 0 40 44"><path d="M20 2 37 25H27V42H13V25H3Z" fill="#59e36b" stroke="#0b1440" stroke-width="2.5" stroke-linejoin="round" transform="rotate(38 20 22)"/></svg></div>
+ <div id="box">
+  <div id="in"><span id="typed"></span><b id="caret"></b></div>
+  <div id="wait"><div><span id="stage"></span><em id="clock"></em></div><div id="line"><i id="sweep"></i></div></div>
+  <div id="answer">
+   <div class="q" id="asked"></div>
+   <div class="sum">A low-cost route at your prices. Skill-ups are random, so you may need a few more crafts.</div>
+   <h5>steps</h5>
+   <div class="step"><b>1.</b>Make Fine Leather Belts until 105, about 22.</div>
+   <div class="step"><b>2.</b>Learn Hillman's Shoulders and make them until 150, about 55.</div>
+   <h5>places</h5>
+   <div class="row"><s>Auctioneer Jaxon</s>&nbsp; <i>Stormwind City (61.2, 70.7)&nbsp; 16 yd</i><div class="go"><u id="go">set waypoint</u></div></div>
+   <div class="row"><s>Simon Tanner</s>&nbsp; <i>Stormwind City (71.7, 63.0)&nbsp; 187 yd</i><div class="go"><u class="plus" id="plus">+</u><u id="stop">set waypoint</u></div></div>
+   <u id="list">shopping list</u><h5 id="head">items</h5>
+   <div id="items"></div>
+   <div class="dim" id="total">about 6g 61s in total.</div>
+   <div id="foot"><span>esc to close</span><span><u>&lt;</u>3 / 3<u class="off">&gt;</u><u>clear</u></span></div>
+  </div>
+ </div>
+ <div id="hand"><svg width="27" height="31" viewBox="0 0 25 29"><path d="M3 2l18 15-8.5 1L8 26z" fill="#ffe9b0" stroke="#3a2408" stroke-width="2.2" stroke-linejoin="round"/></svg></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),ease=x=>x<0?0:x>1?1:1-(1-x)**3,at=(t,s,d=.3)=>ease((t-s)/d)
+const hide=c=>`<rect width="20" height="20" fill="#241a14"/><path d="M4 5q6-3 12 0 1 5 0 10-6 3-12 0-1-5 0-10z" fill="${c}" stroke="#0008"/><path d="M6 7q4-1.500 8 0M6 12q4 1.500 8 0" fill="none" stroke="#0005"/>`
+const spool=c=>`<rect width="20" height="20" fill="#1c2030"/><path d="M5 4h10M5 16h10" stroke="#c8a468" stroke-width="2.500" stroke-linecap="round"/><path d="M6.500 6h7v8h-7z" fill="${c}"/><path d="M6.500 8.500h7M6.500 11.500h7" stroke="#0004"/>`
+const salt='<rect width="20" height="20" fill="#26203a"/><path d="M3 15l4-7 3 3 3-5 4 9z" fill="#e9e6f5" stroke="#0006"/>'
+const items=[[255,'Medium Leather','2g 88s',hide('#a8683a')],[132,'Light Leather','85s 80c',hide('#cf9a62')],[55,'Medium Hide','2g',hide('#8a5a4a')],[55,'Fine Thread','55s',spool('#d9d2c0')],[55,'Salt','27s 50c',salt],[44,'Coarse Thread','4s 40c',spool('#a58d6a')]]
+$('items').innerHTML=items.map(([n,name,cost,art])=>`<div class="item"><svg viewBox="0 0 20 20">${art}</svg><span>${n} ${name} <i>${cost}</i></span></div>`).join('')
+const question='how much leather do i need to get from 93 to 150, the cheapest way?'
+$('asked').textContent=question
+window.length_=14.6
+const DONE=5.3,LIST=7.7,GO=9.6,PLUS=11.2
+window.renderAt=t=>{
+ const typing=at(t,.5,0)&&t<2.7, n=Math.max(0,Math.min(question.length,Math.floor((t-.5)/1.9*question.length)))
+ $('typed').innerHTML=t<.5||t>=2.7?'<span class="hint">ask anything, like "where\'s the closest place to buy empty vials?"</span>':question.slice(0,n)
+ $('caret').style.display=typing?'':'none'
+ const waiting=t>=2.7&&t<DONE
+ $('wait').style.display=waiting?'':'none'
+ $('stage').textContent=t<3.2?'thinking':t<4.75?'searching: WoW Forever leatherworking 100 150 fine leather belt':'writing it up'
+ $('clock').textContent=Math.round(Math.max(0,(t-2.7)/(DONE-2.7))*13)+'s'
+ $('sweep').style.left=(434*(.5-.5*Math.cos(t*4)))+'px'
+ const a=$('answer');a.style.display=t<DONE?'none':'';a.style.opacity=at(t,DONE,.35)
+ ;[...$('items').children].forEach((row,i)=>row.style.opacity=at(t,DONE+.25+i*.09,.25));$('total').style.opacity=at(t,DONE+.9)
+ $('list').textContent=t<LIST?'shopping list':'list saved'
+ $('go').textContent=t<GO?'set waypoint':'waypoint set'
+ $('plus').style.visibility=t<GO?'hidden':'';$('plus').textContent=t<PLUS?'+':'-'
+ $('stop').textContent=t<PLUS?'set waypoint':'stop 2'
+ const arrow=$('arrow');arrow.style.opacity=at(t,GO,.3);if(!arrow.lastElementChild.matches('div'))arrow.insertAdjacentHTML('beforeend','<div><b>Auctioneer Jaxon</b> 16 yards</div>')
+ const w=$('window').getBoundingClientRect(),spot=id=>{const p=$(id).getBoundingClientRect();return[p.left-w.left+p.width*.6,p.top-w.top+p.height*.5]}
+ let x=1010,y=520;const move=(id,s,d)=>{const k=at(t,s,d),[a,b]=spot(id);x+=(a-x)*k;y+=(b-y)*k}
+ if(t>=DONE){move('list',LIST-1.1,.9);move('go',GO-1,.8);move('plus',PLUS-.95,.75)}
+ const out=at(t,PLUS+.9,.6),press=Math.max(...[LIST,GO,PLUS].map(s=>Math.max(0,1-Math.abs(t-s)/.13)))
+ $('hand').style.transform=`translate(${x+out*70}px,${y+out*60}px) scale(${1-.14*press})`;$('hand').style.opacity=(t>LIST-1.15?1:0)*(1-out)
+}
+renderAt(13)
+</script>

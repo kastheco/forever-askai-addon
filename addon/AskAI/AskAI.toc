@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Ask AI
+## Notes: Ask a question in an overlay and get an answer that knows where you are. Needs the askai helper app running.
+## Version: 0.1.0
+## SavedVariables: AskAIDB
+## SavedVariablesPerCharacter: AskAICharDB
+## OptionalDeps: TomTom, Auctionator
+
+Strip.lua
+Font.lua
+Context.lua
+Overlay.lua
+Core.lua

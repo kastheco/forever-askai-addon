@@ -1,0 +1,8 @@
+<Bindings>
+    <Binding name="ASKAI_TOGGLE" header="ASKAI" category="ADDONS">
+        AskAI_Toggle()
+    </Binding>
+    <Binding name="ASKAI_VOICE" category="ADDONS">
+        AskAI_ToggleVoice()
+    </Binding>
+</Bindings>

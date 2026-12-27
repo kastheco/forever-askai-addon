@@ -1,0 +1,42 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "steps", "places", "items", "sources", "confidence"],
+  "properties": {
+    "summary": {"type": "string", "description": "The answer itself in one or two plain sentences, no markdown."},
+    "steps": {"type": "array", "maxItems": 8, "items": {"type": "string"}, "description": "Ordered steps, only when the player has to do several things in order. One short sentence each, no numbering. Empty when the summary is enough."},
+    "places": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "Places or NPCs the player should go to, most useful first.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "zone", "x", "y", "note"],
+        "properties": {
+          "name": {"type": "string", "description": "NPC or place name exactly as the game writes it."},
+          "zone": {"type": "string", "description": "Zone or city name exactly as the game writes it."},
+          "x": {"type": ["number", "null"], "description": "Map x from 0 to 100, null if not known for certain."},
+          "y": {"type": ["number", "null"]},
+          "note": {"type": "string", "description": "A few words on why or what for. May be empty."}
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 10,
+      "description": "Items the answer is about. When the player has to buy, gather or craft with materials, every material.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "count"],
+        "properties": {
+          "name": {"type": "string", "description": "Exact item name."},
+          "count": {"type": ["integer", "null"], "description": "How many the player needs in total, the higher number of a range. null when no amount is involved."}
+        }
+      }
+    },
+    "sources": {"type": "array", "maxItems": 3, "items": {"type": "string"}, "description": "Site names used, like wowhead.com. 'game data' when the supplied data answered it."},
+    "confidence": {"type": "string", "enum": ["high", "low"]}
+  }
+}
