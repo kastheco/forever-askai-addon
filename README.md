@@ -2,7 +2,7 @@
   <img src="docs/assets/banner.webp" alt="ask ai. a giant owl with round glasses leans down from a mossy arch and whispers directions to a small traveller with a lantern." width="100%">
 </p>
 
-<h3 align="center">ask a question inside World of Warcraft: Forever, get an answer that knows where you're standing</h3>
+<h3 align="center">ask a question inside WoW: Forever, get an answer that knows where you're standing</h3>
 
 <p align="center">
   <a href="#-start">start</a> ·
@@ -11,7 +11,7 @@
   <a href="#-before-you-use-it">before you use it</a> ·
   <a href="docs/guide.md">guide</a>
   <br><br>
-  <img src="https://img.shields.io/badge/wow_forever-1.60.1-3f8584?style=flat-square&amp;labelColor=131737" alt="made for wow forever 1.60.1">
+  <img src="https://img.shields.io/badge/wow:_forever-1.60.1-3f8584?style=flat-square&amp;labelColor=131737" alt="made for WoW: Forever 1.60.1">
   <img src="https://img.shields.io/badge/platforms-linux_·_windows_·_mac-3f8584?style=flat-square&amp;labelColor=131737" alt="platforms: linux, windows and mac">
   <a href="docs/guide.md#pick-a-model"><img src="https://img.shields.io/badge/thinks_with-gpt--6.1_terra-7c5fb0?style=flat-square&amp;labelColor=131737" alt="thinks with gpt-6.1 terra"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-mit-7c5fb0?style=flat-square&amp;labelColor=131737" alt="mit license"></a>

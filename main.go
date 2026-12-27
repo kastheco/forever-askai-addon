@@ -152,7 +152,7 @@ func findClient(given string) (string, error) {
 			}
 		}
 	}
-	return "", errors.New("couldn't find WoW Forever. run it once with -wow \"path to your World of Warcraft folder\"")
+	return "", errors.New("couldn't find WoW: Forever. run it once with -wow \"path to your World of Warcraft folder\"")
 }
 
 func isDir(p string) bool {
