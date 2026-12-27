@@ -11,8 +11,8 @@
   <a href="#-before-you-use-it">before you use it</a> ·
   <a href="docs/guide.md">guide</a>
   <br><br>
-  <img src="https://img.shields.io/badge/wow_forever-1.60.1-d63e28?style=flat-square&amp;labelColor=131737" alt="made for wow forever 1.60.1">
-  <img src="https://img.shields.io/badge/builds_for-linux_·_windows_·_mac-d63e28?style=flat-square&amp;labelColor=131737" alt="builds for linux, windows and mac">
+  <img src="https://img.shields.io/badge/wow_forever-1.60.1-3f8584?style=flat-square&amp;labelColor=131737" alt="made for wow forever 1.60.1">
+  <img src="https://img.shields.io/badge/platforms-linux_·_windows_·_mac-3f8584?style=flat-square&amp;labelColor=131737" alt="platforms: linux, windows and mac">
   <a href="docs/guide.md#pick-a-model"><img src="https://img.shields.io/badge/thinks_with-gpt--6.1_terra-7c5fb0?style=flat-square&amp;labelColor=131737" alt="thinks with gpt-6.1 terra"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-mit-7c5fb0?style=flat-square&amp;labelColor=131737" alt="mit license"></a>
 </p>
