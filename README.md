@@ -97,7 +97,7 @@ none of these are needed, and each one makes it better:
 
 ## <img src="docs/assets/sleepy.webp" alt="" width="34" align="top"> before you use it
 
-Blizzard hasn't approved this kind of tool. it never presses a key for you and never touches the game's memory, but **use it at your own risk**.
+Blizzard hasn't approved this kind of tool. it never plays for you and never touches the game's memory, but **use it at your own risk**.
 
 your question goes to the ai with your character's level, class, place, money, professions and quests. never its name. [the whole list](docs/guide.md#what-it-sends)
 
